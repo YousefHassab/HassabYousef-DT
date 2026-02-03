@@ -1,26 +1,29 @@
-<div class="container">
-  <h1>🚚 Delivery Dashboard</h1>
-  
-  <div class="card-grid">
-    <div *ngFor="let d of deliveries" class="card" [ngClass]="d.status.toLowerCase()">
+<div style="padding: 20px; font-family: sans-serif;">
+  <div style="background: #eee; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+    <h3>➕ Nuova Consegna</h3>
+    <input [(ngModel)]="newDelivery.tracking_code" placeholder="Codice Tracking" style="margin: 5px;">
+    <input [(ngModel)]="newDelivery.recipient" placeholder="Destinatario" style="margin: 5px;">
+    <input [(ngModel)]="newDelivery.address" placeholder="Indirizzo" style="margin: 5px;">
+    <input [(ngModel)]="newDelivery.timeslot" placeholder="Fascia Oraria" style="margin: 5px;">
+    <select [(ngModel)]="newDelivery.priority" style="margin: 5px;">
+      <option value="LOW">Bassa</option>
+      <option value="MEDIUM">Media</option>
+      <option value="HIGH">Alta</option>
+    </select>
+    <button (click)="save()">Salva</button>
+  </div>
+  <hr>
+  <div class="card-grid" style="display: flex; flex-wrap: wrap; gap: 20px;">
+    <div *ngFor="let d of deliveries" class="card" [ngClass]="d.status.toLowerCase()" 
+         style="border: 5px solid; border-radius: 10px; padding: 15px; width: 250px;">
       <div class="card-header">
-        <strong>Codice: {{d.tracking_code}}</strong>
-        <span *ngIf="d.priority === 'HIGH'" class="badge-high">HIGH PRIORITY</span>
+        <strong>#{{d.tracking_code}}</strong>
+        <span *ngIf="d.priority === 'HIGH'" style="background: red; color: white; padding: 2px 6px; float: right;">HIGH</span>
       </div>
-      <div class="card-body">
-        <p><strong>Destinatario:</strong> {{d.recipient}}</p>
-        <p><strong>Indirizzo:</strong> {{d.address}}</p>
-        <p><strong>Fascia Oraria:</strong> {{d.timeslot}}</p>
-      </div>
-      <div class="card-footer">
-        Stato: <span class="status-text">{{d.status}}</span>
-        <div class="actions">
-           <!-- Pulsanti per il commit 06 -->
-           <button (click)="changeStatus(d.id, 'OUT_FOR_DELIVERY')" *ngIf="d.status=='READY'">Spedisci</button>
-           <button (click)="changeStatus(d.id, 'DELIVERED')" *ngIf="d.status=='OUT_FOR_DELIVERY'">Consegnato</button>
-           <button (click)="changeStatus(d.id, 'FAILED')" *ngIf="d.status=='OUT_FOR_DELIVERY'">Fallito</button>
-        </div>
-      </div>
+      <p>Dest: {{d.recipient}}</p>
+      <p>Stato: {{d.status}}</p>
+      <button *ngIf="d.status == 'READY'" (click)="changeStatus(d.id, 'OUT_FOR_DELIVERY')">Spedisci</button>
+      <button *ngIf="d.status == 'OUT_FOR_DELIVERY'" (click)="changeStatus(d.id, 'DELIVERED')">Consegna</button>
     </div>
   </div>
 </div>

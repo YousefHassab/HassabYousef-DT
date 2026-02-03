@@ -2,11 +2,10 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class DeliveryService {
-  private apiUrl = 'http://localhost:5000/deliveries';
+  // Ho inserito il link pubblico del tuo Codespace porta 5000
+  private apiUrl = 'https://obscure-space-guide-7v7q644wjr972x4v5-5000.app.github.dev/deliveries';
 
   constructor(private http: HttpClient) { }
 
