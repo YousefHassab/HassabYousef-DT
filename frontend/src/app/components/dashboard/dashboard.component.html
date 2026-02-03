@@ -1,0 +1,26 @@
+<div class="container">
+  <h1>🚚 Delivery Dashboard</h1>
+  
+  <div class="card-grid">
+    <div *ngFor="let d of deliveries" class="card" [ngClass]="d.status.toLowerCase()">
+      <div class="card-header">
+        <strong>Codice: {{d.tracking_code}}</strong>
+        <span *ngIf="d.priority === 'HIGH'" class="badge-high">HIGH PRIORITY</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Destinatario:</strong> {{d.recipient}}</p>
+        <p><strong>Indirizzo:</strong> {{d.address}}</p>
+        <p><strong>Fascia Oraria:</strong> {{d.timeslot}}</p>
+      </div>
+      <div class="card-footer">
+        Stato: <span class="status-text">{{d.status}}</span>
+        <div class="actions">
+           <!-- Pulsanti per il commit 06 -->
+           <button (click)="changeStatus(d.id, 'OUT_FOR_DELIVERY')" *ngIf="d.status=='READY'">Spedisci</button>
+           <button (click)="changeStatus(d.id, 'DELIVERED')" *ngIf="d.status=='OUT_FOR_DELIVERY'">Consegnato</button>
+           <button (click)="changeStatus(d.id, 'FAILED')" *ngIf="d.status=='OUT_FOR_DELIVERY'">Fallito</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; padding: 20px; }
+.card { border: 5px solid; border-radius: 15px; padding: 15px; background: white; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+
+/* Regole del compito */
+.ready { border-color: #808080; } /* Grigio */
+.out_for_delivery { border-color: #0000FF; } /* Blu */
+.delivered { border-color: #008000; } /* Verde */
+.failed { border-color: #FF0000; } /* Rosso */
+
+.badge-high { background: #ff0000; color: white; padding: 5px; border-radius: 5px; font-weight: bold; float: right; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0.5; } }
+.actions { margin-top: 10px; display: flex; gap: 5px; }
