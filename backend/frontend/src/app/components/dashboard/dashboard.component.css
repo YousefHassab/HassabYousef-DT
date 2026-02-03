@@ -1,0 +1,10 @@
+.card-grid { display: flex; flex-wrap: wrap; gap: 20px; padding: 20px; }
+.card { border: 4px solid; border-radius: 12px; padding: 15px; width: 250px; }
+
+/* REGOLE VISIVE OBBLIGATORIE */
+.ready { border-color: gray; }
+.out_for_delivery { border-color: blue; }
+.delivered { border-color: green; }
+.failed { border-color: red; }
+
+.badge-high { background: red; color: white; padding: 2px 8px; border-radius: 4px; font-weight: bold; float: right; }
